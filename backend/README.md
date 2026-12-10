@@ -119,3 +119,4 @@ swag init -g cmd/server/main.go -o docs --parseDependency --parseInternal
 - Uploads servidos estáticamente en `/uploads`
 - JWT auth es mock — acepta cualquier correo con password `123456` o `undc2026`
 - `db/init.sql` + `db/seed_demo.sql` se ejecutan automáticamente al primer `docker compose up`
+- Con una base aparte (p. ej. Postgres de Dokploy) el backend crea el esquema al arrancar si la base no tiene tablas; `DB_SEED_DEMO=true` carga además los datos demo si aún no hay usuarios. Las copias embebidas están en `pkg/database/schema/` y deben ser idénticas a `db/*.sql` (lo verifica `go test ./pkg/database/`)

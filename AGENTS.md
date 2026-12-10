@@ -105,6 +105,7 @@ src/
 
 ## Database
 - **Schema**: `db/init.sql` → mounts at `/docker-entrypoint-initdb.d/01-init.sql`
+- **Auto-init**: on startup the backend runs an embedded copy of `db/init.sql` (`backend/pkg/database/schema/`, without the `DROP SCHEMA`) only if `public` has no tables; `DB_SEED_DEMO=true` also loads `seed_demo.sql` when `RSU_Usuario` is empty. Keep both copies identical (`go test ./pkg/database/` checks it)
 - **Views**: `vw_rsu_proyectos_resumen`, `vw_rsu_satisfaccion_dimension`, `vw_rsu_cobertura_anual`, `vw_rsu_trazabilidad_aprobacion`
 - **Timezone**: America/Lima (configured in DSN and Docker)
 
@@ -115,6 +116,7 @@ src/
 | `POSTGRES_PASSWORD` | `undc2026` | Docker DB password |
 | `POSTGRES_DB` | `undc_rsu` | Database name |
 | `DB_HOST` | `postgres` | Use `127.0.0.1` for local non-Docker |
+| `DB_SEED_DEMO` | `` (off) | `true` = load demo users/projects at startup if `RSU_Usuario` is empty |
 | `JWT_SECRET` | `undc-rsu-super-secret-2026` | Change in production |
 | `VITE_API_URL` | `` (empty) | Empty = proxy via nginx; set `http://localhost:8080` for direct |
 

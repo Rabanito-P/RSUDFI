@@ -24,7 +24,9 @@ func Connect(dsn string) *gorm.DB {
 
 	// TZ Lima (Postgres)
 	db.Exec("SET timezone = 'America/Lima'")
-	fmt.Println("✓ PostgreSQL 18 conectado: undc_rsu")
+	var nombre string
+	db.Raw("SELECT current_database()").Scan(&nombre)
+	fmt.Println("✓ PostgreSQL conectado: " + nombre)
 	return db
 }
 
