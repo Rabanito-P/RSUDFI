@@ -40,6 +40,12 @@ func main() {
 	_ = os.MkdirAll(cfg.UploadDir, 0755)
 
 	db := database.Connect(config.DSN(cfg))
+	// Base recién creada (p. ej. un Postgres aparte en Dokploy, donde no corre
+	// docker-entrypoint-initdb.d): se crea el esquema. DB_SEED_DEMO=true carga
+	// además los usuarios y proyectos demo si todavía no hay usuarios.
+	if err := database.InicializarEsquema(db, os.Getenv("DB_SEED_DEMO") == "true"); err != nil {
+		log.Fatalf("[db] no se pudo inicializar el esquema: %v", err)
+	}
 	r := router.Setup(db)
 
 	// Diagnóstico del almacenamiento al arrancar: si B2 no responde se ve en
